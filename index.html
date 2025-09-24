@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Generation Agriculture Research Network: Simon Vudiya Lirova Data analysis a programming full Module</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #757575;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-dark);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 15px auto;
+        }
+
+        .profile-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .profile-image {
+            flex: 0 0 300px;
+        }
+
+        .profile-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .profile-title {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .profile-bio {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background-color: var(--primary-light);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision-section {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .mv-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .mv-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .mv-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .mv-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .mv-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Modules Section */
+        .modules-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .module-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .module-icon {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        .module-content {
+            padding: 25px;
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .module-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .module-link {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .module-link:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Resources Section */
+        .resources-section {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .resources-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 10px 20px;
+            background-color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-title {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .resource-desc {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .resource-link {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .profile-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-image {
+                flex: 0 0 auto;
+                max-width: 300px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .mv-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">
+                        <img src="https://drive.google.com/uc?export=view&id=1J7CIWIvY01hKIImto2KzHkvHJ5BcmYSX" alt="Next Generation Agriculture Network Logo">
+                    </div>
+                    <div class="logo-text">Next Generation <span>Agriculture</span></div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#profile">Profile</a></li>
+                        <li><a href="#mission">Mission & Vision</a></li>
+                        <li><a href="#modules">Modules</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Data Analysis & Programming in Agriculture</h1>
+            <p>Master the skills needed to revolutionize agriculture through data-driven insights and technological innovation.</p>
+            <a href="#modules" class="cta-button">Explore Modules</a>
+        </div>
+    </section>
+
+    <section class="profile-section" id="profile">
+        <div class="container">
+            <h2 class="section-title">Dean of Students</h2>
+            <div class="profile-content">
+                <div class="profile-image">
+                    <img src="https://drive.google.com/uc?export=view&id=1riI1HW_RZrAaS1Bk_RXsF9YR61bUpWlQ" alt="Simon Vudiya Lirova Profile Photo">
+                </div>
+                <div class="profile-info">
+                    <h3 class="profile-name">Mr. Simon Vudiya Lirova</h3>
+                    <p class="profile-title">Dean of Students | Agriculture Research Specialist</p>
+                    <p class="profile-bio">
+                        His experience in Administration puts him in a good position to organize and implement projects and events. Simon is passionate about research in the field of Agriculture. In his daily life, He tries to see how Technology can be implemented in Agriculture. Simon graduated with a master's degree in Plant Pathology and has had experience working with Agriculture and Food Authority. He commands molecular skills with experience from the Kenya Plant Health Inspectorate Services Phytosanitary Laboratory.
+                    </p>
+                    <div class="skills-list">
+                        <span class="skill-tag">Plant Pathology</span>
+                        <span class="skill-tag">Molecular Skills</span>
+                        <span class="skill-tag">Administration</span>
+                        <span class="skill-tag">Project Implementation</span>
+                        <span class="skill-tag">Agri-tech</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-vision-section" id="mission">
+        <div class="container">
+            <h2 class="section-title">Our Mission & Vision</h2>
+            <div class="mv-container">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="mv-title">Our Mission</h3>
+                    <p class="mv-text">Empowering the youth to confidence.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="mv-title">Our Vision</h3>
+                    <p class="mv-text">Create a better world by limitless opportunities through knowledge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="modules-section" id="modules">
+        <div class="container">
+            <h2 class="section-title">Data Analysis & Programming Modules</h2>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Introduction to Software Development</h3>
+                        <p class="module-desc">Foundational concepts and principles of software development.</p>
+                        <a href="https://simonvudiya.github.io/Introduction-to-software-development/" class="module-link" target="_blank">View Module <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Programming with Prof. Omeika</h3>
+                        <p class="module-desc">Learn programming essentials with expert guidance.</p>
+                        <a href="https://simonvudiya.github.io/Programming-with-prof-omeika/" class="module-link" target="_blank">View Module <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">R Studio Training Videos</h3>
+                        <p class="module-desc">Comprehensive video tutorials for using R Studio for data analysis.</p>
+                        <a href="https://simonvudiya.github.io/r--studio-training-videos-Ruforum/" class="module-link" target="_blank">View Module <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">PLP Modules (Weeks 2, 4, & 5)</h3>
+                        <p class="module-desc">Material covering key learning points from different weeks of the program.</p>
+                        <a href="https://simonvudiya.github.io/week4-and-five-plp-simon/" class="module-link" target="_blank">View Week 4 & 5 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Soft Scape Kenya</h3>
+                        <p class="module-desc">A resource covering a range of topics including agriculture and technology.</p>
+                        <a href="https://simonvudiya.github.io/Soft-Scape-Kenya/" class="module-link" target="_blank">View Module <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Data Manipulation with R</h3>
+                        <p class="module-desc">Practical skills for cleaning, transforming, and visualizing data in R.</p>
+                        <a href="https://drive.google.com/file/d/1CQNqzzt8duSRWGr9zMw4kfAsrDOd52KZ/view?usp=sharing" class="module-link" target="_blank">View Module <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resources-section" id="resources">
+        <div class="container">
+            <h2 class="section-title">Learning Resources</h2>
+            <div class="resources-tabs">
+                <button class="tab-button active" data-tab="r-resources">R Programming</button>
+                <button class="tab-button" data-tab="statistics">Statistics</button>
+                <button class="tab-button" data-tab="research">Research Methods</button>
+                <button class="tab-button" data-tab="agriculture">Agriculture</button>
+            </div>
+            
+            <div class="tab-content">
+                <div class="resources-grid" id="r-resources">
+                    <div class="resource-card">
+                        <h4 class="resource-title">R Material Link to Google</h4>
+                        <p class="resource-desc">A collection of R programming resources and materials.</p>
+                        <a href="https://simonvudiya.github.io/r-material-link-to-google/" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">R Material: Sampling Surveys</h4>
+                        <p class="resource-desc">Materials focused on sampling techniques and survey analysis in R.</p>
+                        <a href="https://drive.google.com/drive/folders/1TyhD6T5iiDqFsE-i-4GP3xe3snEcV8il?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">R Material: Analysis of Variance</h4>
+                        <p class="resource-desc">Resources for conducting ANOVA and related analyses in R.</p>
+                        <a href="https://drive.google.com/drive/folders/18u7ZPUEiljcVZFRmDlZoErtsp67fYUKf?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">How to Install R</h4>
+                        <p class="resource-desc">Step-by-step guide to installing R on your computer.</p>
+                        <a href="https://drive.google.com/file/d/1zYaub5_Qe_yj-cFOUD-XtfJEgal9YbE-/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Installing R Packages</h4>
+                        <p class="resource-desc">Guide to installing and managing R packages.</p>
+                        <a href="https://drive.google.com/file/d/1Mt-lGl17YM3I9nmmCsDoZqJgIiJ0T8ft/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                </div>
+                
+                <div class="resources-grid" id="statistics" style="display: none;">
+                    <div class="resource-card">
+                        <h4 class="resource-title">Day 9 Statistics Tumwebaze</h4>
+                        <p class="resource-desc">Statistical concepts and applications by Tumwebaze.</p>
+                        <a href="https://drive.google.com/file/d/1xg8shDMx0IR4ZOUQzx1p9_AS_bivcM65/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">R Material Day 5 - GG Plots</h4>
+                        <p class="resource-desc">Creating effective visualizations with ggplot2 in R.</p>
+                        <a href="https://drive.google.com/file/d/1HxjY9_mXadgJVJtGo_dI2MRwVVxC8smK/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Day 4 Exploratory Data Analysis</h4>
+                        <p class="resource-desc">Techniques for exploring and understanding datasets.</p>
+                        <a href="https://drive.google.com/file/d/1S08oe9Ht30HV4bjTpTASwmltzIoKoouI/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Statistical Data Analysis</h4>
+                        <p class="resource-desc">Comprehensive guide to statistical analysis methods.</p>
+                        <a href="https://drive.google.com/file/d/1-qJ0BYAI7ek6Sx8pJK6gNaGTx4VWOr40/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Statistical Model, ANOVA and Post ANOVA</h4>
+                        <p class="resource-desc">Presentation on statistical modeling and ANOVA techniques.</p>
+                        <a href="https://docs.google.com/presentation/d/1Oy_LAfzYzH33FsHpBBwV4w-QWCs4XADr/edit?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Logistic Regression</h4>
+                        <p class="resource-desc">Presentation on logistic regression analysis.</p>
+                        <a href="https://docs.google.com/presentation/d/1NAtltUNmdQpEJGhVwUNQti2hMuaD9gqQ/edit?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                </div>
+                
+                <div class="resources-grid" id="research" style="display: none;">
+                    <div class="resource-card">
+                        <h4 class="resource-title">Designing and Conducting Health Research</h4>
+                        <p class="resource-desc">Methodologies for designing and conducting health-related research studies.</p>
+                        <a href="https://drive.google.com/file/d/1wbCV5vW_hYlH98ofcnDhcN_pGqERCOX4/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Overview of Experimental Design</h4>
+                        <p class="resource-desc">Fundamentals of designing effective experiments.</p>
+                        <a href="https://drive.google.com/file/d/1uZ0Wv_kUjguh1sfWBA5qz-pm_s3nUXDA/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Analysis of Split Plot and Incomplete Block Design</h4>
+                        <p class="resource-desc">Advanced experimental design and analysis techniques.</p>
+                        <a href="https://drive.google.com/file/d/1uZ0Wv_kUjguh1sfWBA5qz-pm_s3nUXDA/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                </div>
+                
+                <div class="resources-grid" id="agriculture" style="display: none;">
+                    <div class="resource-card">
+                        <h4 class="resource-title">A Dive Deeper into Alternaria Species</h4>
+                        <p class="resource-desc">An in-depth study of Alternaria fungal species in agriculture.</p>
+                        <a href="https://drive.google.com/file/d/1_0AOywMqApZmlKGN0kdqjbUXO5n6Sb9C/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">PhD Thesis on Cyst Nematode</h4>
+                        <p class="resource-desc">A detailed research thesis on cyst nematodes affecting agricultural crops.</p>
+                        <a href="https://drive.google.com/file/d/18gVlcWMVP9H_My1TVlQ9W3Xm2CtueP2H/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Allan G. Clever Agricultural Experiments</h4>
+                        <p class="resource-desc">Innovative approaches to agricultural experimentation.</p>
+                        <a href="https://drive.google.com/file/d/0B3IUYBfw0dv4RktTSEpFcmZobGs/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4 class="resource-title">Economic Development</h4>
+                        <p class="resource-desc">A comprehensive resource on economic development, including its relation to agriculture.</p>
+                        <a href="https://drive.google.com/file/d/0B3IUYBfw0dv4MEYwbXVOOW9Pay1UX2xHeXd5cGtVUjJSbXVF/view?usp=sharing" class="resource-link" target="_blank">Access Resource</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About NextGen Agri</h3>
+                    <p>Next Generation Agriculture Research Network is dedicated to empowering the next generation of agricultural innovators through technology and knowledge.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:0743961602"><i class="fas fa-phone-alt"></i> 0743961602</a></li>
+                        <li><a href="mailto:simonvudiya@gmail.com"><i class="fas fa-envelope"></i> simonvudiya@gmail.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#profile">Dean's Profile</a></li>
+                        <li><a href="#mission">Mission & Vision</a></li>
+                        <li><a href="#modules">Modules</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> Next Generation Agriculture Research Network. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const grids = document.querySelectorAll('.resources-grid');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Hide all grids
+                    grids.forEach(grid => {
+                        grid.style.display = 'none';
+                    });
+
+                    // Deactivate all buttons
+                    tabs.forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+
+                    // Show the selected grid and activate the clicked button
+                    const tabName = tab.dataset.tab;
+                    document.getElementById(tabName).style.display = 'grid';
+                    tab.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
